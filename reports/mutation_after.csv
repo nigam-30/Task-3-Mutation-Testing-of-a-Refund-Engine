@@ -1,0 +1,90 @@
+mutant_id,file,line,operator,original,mutant,status,seconds
+M001,refund_engine/engine.py,13,CRP,True,False,survived,0.35
+M002,refund_engine/engine.py,27,CRP,3000,3001,killed,0.33
+M003,refund_engine/engine.py,20,CRP,True,False,survived,0.3
+M004,refund_engine/engine.py,30,CRP,True,False,survived,0.3
+M005,refund_engine/engine.py,47,AOR,self.base_refund_paise + self.gst_refund_paise,self.base_refund_paise - self.gst_refund_paise,killed,0.33
+M006,refund_engine/engine.py,37,CRP,True,False,survived,0.31
+M007,refund_engine/engine.py,61,AOR,sum((s.total_paise for s in self.seats)) + self.fee_refund_paise,sum((s.total_paise for s in self.seats)) - self.fee_refund_paise,killed,0.3
+M008,refund_engine/engine.py,50,CRP,True,False,survived,0.3
+M009,refund_engine/engine.py,79,ROR-N,cancellation.by == OPERATOR,cancellation.by != OPERATOR,killed,0.34
+M010,refund_engine/engine.py,80,LCR,not operator and hours < rules.NO_CANCEL_HOURS,not operator or hours < rules.NO_CANCEL_HOURS,killed,0.36
+M011,refund_engine/engine.py,80,UOI,not operator,operator,killed,0.35
+M012,refund_engine/engine.py,80,ROR-B,hours < rules.NO_CANCEL_HOURS,hours <= rules.NO_CANCEL_HOURS,killed,0.33
+M013,refund_engine/engine.py,80,ROR-N,hours < rules.NO_CANCEL_HOURS,hours >= rules.NO_CANCEL_HOURS,killed,0.36
+M014,refund_engine/engine.py,82,ROR-B,cancellation.cancelled_at - booking.booked_at <= rules.FREE_WINDOW,cancellation.cancelled_at - booking.booked_at < rules.FREE_WINDOW,killed,0.3
+M015,refund_engine/engine.py,82,ROR-N,cancellation.cancelled_at - booking.booked_at <= rules.FREE_WINDOW,cancellation.cancelled_at - booking.booked_at > rules.FREE_WINDOW,killed,0.33
+M016,refund_engine/engine.py,82,AOR,cancellation.cancelled_at - booking.booked_at,cancellation.cancelled_at + booking.booked_at,killed,0.35
+M017,refund_engine/engine.py,87,CRP,0,1,killed,0.3
+M018,refund_engine/engine.py,90,AOR,seat.base_fare_paise - charge,seat.base_fare_paise + charge,killed,0.32
+M019,refund_engine/engine.py,94,ROR-N,len(chosen) == len(booking.seats),len(chosen) != len(booking.seats),killed,0.3
+M020,refund_engine/engine.py,95,LCR,operator and all_seats,operator or all_seats,killed,0.34
+M021,refund_engine/engine.py,95,CRP,0,1,killed,0.32
+M022,refund_engine/engine.py,96,CRP,0,1,killed,0.32
+M023,refund_engine/engine.py,97,ROR-N,booking.payment_mode == 'wallet',booking.payment_mode != 'wallet',killed,0.31
+M024,refund_engine/engine.py,109,ROR-N,"cancellation.by not in (PASSENGER, OPERATOR)","cancellation.by in (PASSENGER, OPERATOR)",killed,0.35
+M025,refund_engine/engine.py,111,UOI,not cancellation.seat_nos,cancellation.seat_nos,killed,0.38
+M026,refund_engine/engine.py,113,ROR-N,len(set(cancellation.seat_nos)) != len(cancellation.seat_nos),len(set(cancellation.seat_nos)) == len(cancellation.seat_nos),killed,0.39
+M027,refund_engine/engine.py,116,ROR-N,no not in known,no in known,killed,0.38
+M028,refund_engine/engine.py,119,ROR-N,booking.payment_mode not in rules.REFUND_DAYS,booking.payment_mode in rules.REFUND_DAYS,killed,0.46
+M029,refund_engine/engine.py,121,ROR-B,cancellation.cancelled_at < booking.booked_at,cancellation.cancelled_at <= booking.booked_at,killed,0.31
+M030,refund_engine/engine.py,121,ROR-N,cancellation.cancelled_at < booking.booked_at,cancellation.cancelled_at >= booking.booked_at,killed,0.36
+M031,refund_engine/money.py,6,AOR,(amount_paise * percent * 2 + 100) // 200,(amount_paise * percent * 2 + 100) * 200,killed,0.33
+M032,refund_engine/money.py,6,AOR,amount_paise * percent * 2 + 100,amount_paise * percent * 2 - 100,killed,0.34
+M033,refund_engine/money.py,6,AOR,amount_paise * percent * 2,amount_paise * percent // 2,killed,0.33
+M034,refund_engine/money.py,6,AOR,amount_paise * percent,amount_paise // percent,killed,0.32
+M035,refund_engine/money.py,6,CRP,2,3,killed,0.33
+M036,refund_engine/money.py,6,CRP,100,101,survived,0.32
+M037,refund_engine/money.py,6,CRP,200,201,killed,0.32
+M038,refund_engine/money.py,11,AOR,(2 * amount_paise * numerator + denominator) // (2 * denominator),(2 * amount_paise * numerator + denominator) * (2 * denominator),killed,0.33
+M039,refund_engine/money.py,11,AOR,2 * amount_paise * numerator + denominator,2 * amount_paise * numerator - denominator,killed,0.32
+M040,refund_engine/money.py,11,AOR,2 * amount_paise * numerator,2 * amount_paise // numerator,killed,0.31
+M041,refund_engine/money.py,11,AOR,2 * amount_paise,2 // amount_paise,killed,0.32
+M042,refund_engine/money.py,11,CRP,2,3,killed,0.33
+M043,refund_engine/money.py,11,AOR,2 * denominator,2 // denominator,killed,0.38
+M044,refund_engine/money.py,11,CRP,2,3,killed,0.32
+M045,refund_engine/money.py,16,AOR,(amount_paise + 1) // 2,(amount_paise + 1) * 2,killed,0.3
+M046,refund_engine/money.py,16,AOR,amount_paise + 1,amount_paise - 1,killed,0.31
+M047,refund_engine/money.py,16,CRP,1,2,killed,0.29
+M048,refund_engine/money.py,16,CRP,2,3,killed,0.34
+M049,refund_engine/money.py,21,AOR,amount_paise // 100,amount_paise * 100,killed,0.32
+M050,refund_engine/money.py,21,CRP,100,101,killed,0.3
+M051,refund_engine/money.py,21,AOR,amount_paise % 100,amount_paise // 100,killed,0.31
+M052,refund_engine/money.py,21,CRP,100,101,killed,0.39
+M053,refund_engine/rules.py,7,CRP,4,5,killed,0.31
+M054,refund_engine/rules.py,8,CRP,72,73,killed,0.39
+M055,refund_engine/rules.py,8,CRP,10,11,killed,0.32
+M056,refund_engine/rules.py,8,CRP,24,25,killed,0.3
+M057,refund_engine/rules.py,8,CRP,25,26,killed,0.31
+M058,refund_engine/rules.py,8,CRP,12,13,killed,0.33
+M059,refund_engine/rules.py,8,CRP,50,51,killed,0.31
+M060,refund_engine/rules.py,8,CRP,4,5,killed,0.32
+M061,refund_engine/rules.py,8,CRP,75,76,killed,0.3
+M062,refund_engine/rules.py,9,CRP,60,61,killed,0.31
+M063,refund_engine/rules.py,10,CRP,5000,5001,killed,0.34
+M064,refund_engine/rules.py,11,CRP,15,16,killed,0.29
+M065,refund_engine/rules.py,12,CRP,24,25,killed,0.29
+M066,refund_engine/rules.py,13,CRP,5,6,killed,0.31
+M067,refund_engine/rules.py,14,CRP,10,11,killed,0.3
+M068,refund_engine/rules.py,15,CRP,20000,20001,killed,0.32
+M069,refund_engine/rules.py,16,CRP,0,1,killed,0.3
+M070,refund_engine/rules.py,16,CRP,3,4,killed,0.3
+M071,refund_engine/rules.py,16,CRP,5,6,killed,0.29
+M072,refund_engine/rules.py,16,CRP,7,8,killed,0.3
+M073,refund_engine/rules.py,21,AOR,(departure_at - moment).total_seconds() / 3600,(departure_at - moment).total_seconds() * 3600,killed,0.37
+M074,refund_engine/rules.py,21,AOR,departure_at - moment,departure_at + moment,killed,0.37
+M075,refund_engine/rules.py,21,CRP,3600,3601,killed,0.31
+M076,refund_engine/rules.py,27,ROR-B,hours >= min_hours,hours > min_hours,killed,0.3
+M077,refund_engine/rules.py,27,ROR-N,hours >= min_hours,hours < min_hours,killed,0.35
+M078,refund_engine/rules.py,34,LCR,in_free_window and hours >= FREE_WINDOW_MIN_HOURS,in_free_window or hours >= FREE_WINDOW_MIN_HOURS,killed,0.32
+M079,refund_engine/rules.py,34,ROR-B,hours >= FREE_WINDOW_MIN_HOURS,hours > FREE_WINDOW_MIN_HOURS,killed,0.3
+M080,refund_engine/rules.py,34,ROR-N,hours >= FREE_WINDOW_MIN_HOURS,hours < FREE_WINDOW_MIN_HOURS,killed,0.32
+M081,refund_engine/rules.py,35,CRP,0,1,killed,0.31
+M082,refund_engine/rules.py,37,CALL,"max(charge, MIN_CHARGE_PAISE)","min(charge, MIN_CHARGE_PAISE)",killed,0.33
+M083,refund_engine/rules.py,38,ROR-B,passenger_age >= SENIOR_AGE,passenger_age > SENIOR_AGE,killed,0.3
+M084,refund_engine/rules.py,38,ROR-N,passenger_age >= SENIOR_AGE,passenger_age < SENIOR_AGE,killed,0.32
+M085,refund_engine/rules.py,40,ROR-B,charge > base_fare_paise,charge >= base_fare_paise,survived,0.31
+M086,refund_engine/rules.py,40,ROR-N,charge > base_fare_paise,charge <= base_fare_paise,killed,0.32
+M087,refund_engine/rules.py,57,CRP,0,1,killed,0.3
+M088,refund_engine/rules.py,59,AOR,"total += min(percent_of(fare, GOODWILL_PERCENT), GOODWILL_CAP_PAISE)","total -= min(percent_of(fare, GOODWILL_PERCENT), GOODWILL_CAP_PAISE)",killed,0.3
+M089,refund_engine/rules.py,59,CALL,"min(percent_of(fare, GOODWILL_PERCENT), GOODWILL_CAP_PAISE)","max(percent_of(fare, GOODWILL_PERCENT), GOODWILL_CAP_PAISE)",killed,0.3

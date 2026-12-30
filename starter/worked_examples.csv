@@ -1,0 +1,27 @@
+example_id,rule,seats,booked_at,departure_at,cancelled_at,cancelled_by,payment_mode,seats_cancelled,expected_charge,expected_base_refund,expected_gst_refund,expected_fee_refund,expected_goodwill_credit,expected_total_refund,expected_refund_to,expected_refund_days,expected_error,note
+WE-01,R3,L1:850.00:34,2026-12-09 21:30,2026-12-18 21:30,2026-12-14 21:30,passenger,upi,L1,85.00,765.00,38.25,0.00,0.00,803.25,source,3,,More than 72 hours: 10%.
+WE-02,R3,L1:850.00:34,2026-12-09 21:30,2026-12-18 21:30,2026-12-15 21:30,passenger,upi,L1,85.00,765.00,38.25,0.00,0.00,803.25,source,3,,Exactly 72 hours still counts as 72 or more.
+WE-03,R3,U4:1200.00:28,2026-12-09 21:30,2026-12-18 21:30,2026-12-17 15:30,passenger,card,U4,300.00,900.00,45.00,0.00,0.00,945.00,source,7,,Between 24 and 72 hours: 25%.
+WE-04,R3,U4:1200.00:28,2026-12-09 21:30,2026-12-18 21:30,2026-12-17 21:30,passenger,card,U4,300.00,900.00,45.00,0.00,0.00,945.00,source,7,,Exactly 24 hours: 25%.
+WE-05,R3,7B:640.00:41,2026-12-09 21:30,2026-12-18 21:30,2026-12-18 03:30,passenger,upi,7B,320.00,320.00,16.00,0.00,0.00,336.00,source,3,,Between 12 and 24 hours: 50%.
+WE-06,R3,7B:640.00:41,2026-12-09 21:30,2026-12-18 21:30,2026-12-18 09:30,passenger,upi,7B,320.00,320.00,16.00,0.00,0.00,336.00,source,3,,Exactly 12 hours: 50%.
+WE-07,R3,7B:640.00:41,2026-12-09 21:30,2026-12-18 21:30,2026-12-18 15:30,passenger,upi,7B,480.00,160.00,8.00,0.00,0.00,168.00,source,3,,Between 4 and 12 hours: 75%.
+WE-08,R2,7B:640.00:41,2026-12-09 21:30,2026-12-18 21:30,2026-12-18 17:30,passenger,upi,7B,480.00,160.00,8.00,0.00,0.00,168.00,source,3,,Exactly 4 hours is still allowed.
+WE-09,R2,7B:640.00:41,2026-12-09 21:30,2026-12-18 21:30,2026-12-18 17:31,passenger,upi,7B,,,,,,,,,CancellationNotAllowed,Less than 4 hours: refused.
+WE-10,R5,3C:320.00:22,2026-12-09 21:30,2026-12-18 21:30,2026-12-14 17:30,passenger,upi,3C,50.00,270.00,13.50,0.00,0.00,283.50,source,3,,"10% is Rs 32, so the Rs 50 minimum applies."
+WE-11,R7,L7:633.30:30;L8:633.30:31,2026-12-09 21:30,2026-12-18 21:30,2026-12-17 15:30,passenger,upi,L7;L8,316.66,949.94,47.50,0.00,0.00,949.94,source,3,,GST rounding on an odd fare.
+WE-12,R4,U9:1200.00:65,2026-12-09 21:30,2026-12-18 21:30,2026-12-18 03:30,passenger,wallet,U9,300.00,900.00,45.00,0.00,0.00,945.00,wallet,0,,Senior: 50% charge halved.
+WE-13,R4,U9:900.00:60,2026-12-09 21:30,2026-12-18 21:30,2026-12-17 15:30,passenger,wallet,U9,112.50,787.50,39.38,0.00,0.00,826.88,wallet,0,,Age exactly 60 counts as senior.
+WE-14,R6,L2:1100.00:36,2026-12-16 19:20,2026-12-18 21:30,2026-12-16 19:30,passenger,upi,L2,0.00,1100.00,55.00,0.00,0.00,1155.00,source,3,,"Cancelled 10 minutes after booking, 50 hours before departure: no charge."
+WE-15,R6,L2:1100.00:36,2026-12-18 01:20,2026-12-18 21:30,2026-12-18 01:30,passenger,upi,L2,550.00,550.00,27.50,0.00,0.00,577.50,source,3,,Inside 15 minutes but less than 24 hours before departure: normal charge.
+WE-16,R9,5A:700.00:25;5B:700.00:27,2026-12-09 21:30,2026-12-18 21:30,2026-12-18 20:30,operator,upi,5A;5B,0.00,1400.00,70.00,30.00,140.00,1500.00,source,3,,Operator cancels the whole booking.
+WE-17,R9,L3:950.00:33;L4:950.00:35;L5:950.00:8,2026-12-09 21:30,2026-12-18 21:30,2026-12-18 11:30,operator,upi,L3;L4;L5,0.00,2850.00,142.50,30.00,200.00,3022.50,source,3,,"Goodwill: 10% of Rs 2,850 is Rs 285, capped at Rs 200."
+WE-18,R10,U1:880.00:40;U2:880.00:38;U3:880.00:12,2026-12-09 21:30,2026-12-18 21:30,2026-12-18 11:30,operator,netbanking,U2,0.00,880.00,44.00,0.00,88.00,924.00,source,5,,Operator cancels one seat only: fee not refunded.
+WE-19,R10,9A:520.00:70;9B:520.00:45;9C:520.00:15;9D:520.00:44,2026-12-09 21:30,2026-12-18 21:30,2026-12-17 05:30,passenger,upi,9A;9B,195.00,845.00,42.25,0.00,0.00,887.25,source,3,,Passenger cancels 2 of 4 seats; seat 9A is a senior.
+WE-20,R11,L6:990.00:29,2026-12-09 21:30,2026-12-18 21:30,2026-12-15 13:30,passenger,wallet,L6,99.00,891.00,44.55,0.00,0.00,935.55,wallet,0,,Wallet payments go back to the wallet at once.
+WE-21,R11,L6:990.00:29,2026-12-09 21:30,2026-12-18 21:30,2026-12-15 13:30,passenger,card,L6,99.00,891.00,44.55,0.00,0.00,935.55,source,7,,Card refunds take 7 working days.
+WE-22,R11,L6:990.00:29,2026-12-09 21:30,2026-12-18 21:30,2026-12-15 13:30,passenger,netbanking,L6,99.00,891.00,44.55,0.00,0.00,935.55,source,5,,Net banking refunds take 5 working days.
+WE-23,R8,U5:1340.00:52,2026-12-09 21:30,2026-12-18 21:30,2026-12-18 23:30,operator,upi,U5,0.00,1340.00,67.00,30.00,134.00,1437.00,source,3,,Operator cancels after departure time (breakdown): still a full refund.
+WE-24,R12,U5:1340.00:52,2026-12-09 21:30,2026-12-18 21:30,2026-12-15 13:30,passenger,upi,U6,,,,,,,,,InvalidCancellation,Seat not in this booking.
+WE-25,R5,1A:40.00:19,2026-12-09 21:30,2026-12-18 21:30,2026-12-14 17:30,passenger,upi,1A,40.00,0.00,0.00,0.00,0.00,0.00,source,3,,Promotional Rs 40 fare: the charge cannot be more than the fare.
+WE-26,R12,1A:640.00:19,2026-12-16 21:30,2026-12-18 21:30,2026-12-15 21:30,passenger,upi,1A,,,,,,,,,InvalidCancellation,Cancellation time earlier than booking time.

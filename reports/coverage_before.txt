@@ -1,0 +1,9 @@
+Tests run: 17  failures: 0  errors: 0  expected failures: 0
+
+File                                Stmts   Miss   Cover   Missing lines
+refund_engine/__init__.py               3      0  100.0%   
+refund_engine/engine.py                83      0  100.0%   
+refund_engine/errors.py                 2      0  100.0%   
+refund_engine/money.py                  8      0  100.0%   
+refund_engine/rules.py                 39      0  100.0%   
+TOTAL                                 135      0  100.0%
